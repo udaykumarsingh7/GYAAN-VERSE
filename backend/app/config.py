@@ -11,7 +11,7 @@ class Config:
 
     FRONTEND_ORIGIN: str = os.getenv(
         "FRONTEND_ORIGIN",
-        "http://localhost:5173,https://gyaan-verse.onrender.com",
+        "http://localhost:5173,https://gyaan-verse-1.onrender.com",
     )
 
     # Upload limits (used from Module 3)

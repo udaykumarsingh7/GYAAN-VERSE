@@ -14,6 +14,9 @@ def require_auth(fn: Callable) -> Callable:
 
     @wraps(fn)
     def wrapper(*args, **kwargs):
+        if request.method == "OPTIONS":
+            return "", 204
+
         auth_header = request.headers.get("Authorization", "")
         if not auth_header.startswith("Bearer "):
             raise ApiError(

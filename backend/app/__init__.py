@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, make_response, request
 from flask_cors import CORS
 
 from app.blueprints.analytics_bp import analytics_bp
@@ -22,18 +22,30 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     if config_overrides:
         app.config.update(config_overrides)
 
-    origins = [
+    configured_origins = [
         origin.strip().rstrip("/")
         for origin in str(app.config["FRONTEND_ORIGIN"]).split(",")
         if origin.strip()
     ]
+    default_origins = [
+        "https://gyaan-verse-1.onrender.com",
+        "http://localhost:5173",
+    ]
+    origins = list(dict.fromkeys([*configured_origins, *default_origins]))
+
     CORS(
         app,
         resources={r"/api/*": {"origins": origins}},
         supports_credentials=True,
         allow_headers=["Authorization", "Content-Type"],
-        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        automatic_options=True,
     )
+
+    @app.before_request
+    def handle_cors_preflight():
+        if request.method == "OPTIONS" and request.path.startswith("/api/"):
+            return make_response("", 204)
 
     @app.get("/")
     def root_status():
