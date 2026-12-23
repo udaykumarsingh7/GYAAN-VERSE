@@ -6,5 +6,9 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    allowedHosts: ['gyaan-verse.onrender.com'],
+  },
+  preview: {
+    allowedHosts: ['gyaan-verse.onrender.com'],
   },
 });
