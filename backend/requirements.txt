@@ -1,0 +1,19 @@
+# Core web framework
+flask>=3.0.0,<4.0.0
+flask-cors>=5.0.0,<6.0.0
+python-dotenv>=1.0.0,<2.0.0
+pydantic>=2.7.0,<3.0.0
+gunicorn>=22.0.0,<24.0.0
+
+# Supabase (Auth, Postgres, Storage, pgvector)
+supabase>=2.10.0,<3.0.0
+
+# Module 3 (PDF processing)
+PyMuPDF>=1.24.0,<2.0.0
+
+# Module 4 (AI generation)
+groq>=0.11.0,<1.0.0
+
+# Testing & linting
+pytest>=8.0.0,<9.0.0
+ruff>=0.6.0,<1.0.0

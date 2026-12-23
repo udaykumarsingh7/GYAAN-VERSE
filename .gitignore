@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+frontend/dist/
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

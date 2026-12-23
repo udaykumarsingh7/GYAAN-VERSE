@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f7f3ea;
+    color: #1e2421;
+  }
+}
+
+@layer components {
+  .card-tactile {
+    background-color: #fcfbf7;
+    border: 1px solid #e8e0d2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 2px 6px -1px rgba(30, 36, 33, 0.05),
+      0 10px 24px -6px rgba(30, 36, 33, 0.06);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .card-tactile-hover:hover {
+    transform: translateY(-2px);
+    border-color: #ddd2bf;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 6px 14px -3px rgba(30, 36, 33, 0.07),
+      0 16px 30px -8px rgba(30, 36, 33, 0.09);
+  }
+
+  .recessed-box {
+    background-color: #f3ede2;
+    border: 1px solid #e3dac9;
+    box-shadow: inset 0 2px 5px rgba(30, 36, 33, 0.045);
+  }
+
+  .icon-badge-3d {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 3px 8px -2px rgba(30, 36, 33, 0.16);
+  }
+
+  .btn-tactile {
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  }
+
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-tactile:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
