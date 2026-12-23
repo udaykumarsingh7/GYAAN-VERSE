@@ -20,9 +20,15 @@ class Config:
     MAX_PDF_PAGES: int = int(os.getenv("MAX_PDF_PAGES", "200"))
 
     # Supabase credentials (service role key is backend-only)
-    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
-    SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "")
-    SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL") or os.getenv("VITE_SUPABASE_URL", "")
+    SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY") or os.getenv(
+        "VITE_SUPABASE_ANON_KEY", ""
+    )
+    SUPABASE_SERVICE_ROLE_KEY: str = (
+        os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_SERVICE_KEY")
+        or os.getenv("SUPABASE_KEY", "")
+    )
 
     # Groq & RAG (backend only — used from Modules 4 & 5)
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")

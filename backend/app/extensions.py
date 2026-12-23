@@ -1,3 +1,4 @@
+import os
 from typing import Any
 
 from flask import Flask, current_app
@@ -29,11 +30,26 @@ def _normalize_supabase_url(raw_url: str) -> str:
 def init_supabase(app: Flask) -> None:
     """Initialize Supabase admin client once if credentials are provided."""
     if create_client is None:
+        app.extensions["supabase_issue"] = "supabase package is not installed"
         app.logger.warning("supabase package is not installed.")
         return
 
-    url = _normalize_supabase_url(str(app.config.get("SUPABASE_URL", "")))
-    service_key = str(app.config.get("SUPABASE_SERVICE_ROLE_KEY", "")).strip().strip('"').strip("'")
+    raw_url = (
+        app.config.get("SUPABASE_URL")
+        or os.getenv("SUPABASE_URL")
+        or os.getenv("VITE_SUPABASE_URL")
+        or ""
+    )
+    raw_key = (
+        app.config.get("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_SERVICE_KEY")
+        or os.getenv("SUPABASE_KEY")
+        or ""
+    )
+
+    url = _normalize_supabase_url(str(raw_url))
+    service_key = str(raw_key).strip().strip('"').strip("'")
 
     if (
         url
@@ -43,8 +59,10 @@ def init_supabase(app: Flask) -> None:
     ):
         try:
             app.extensions["supabase_admin"] = create_client(url, service_key)
+            app.extensions.pop("supabase_issue", None)
             app.logger.info("Supabase admin client initialized.")
         except Exception as exc:
+            app.extensions["supabase_issue"] = f"client_init_failed: {type(exc).__name__}"
             app.logger.error("Failed to initialize Supabase admin client: %s", exc)
     else:
         missing = []
@@ -52,6 +70,7 @@ def init_supabase(app: Flask) -> None:
             missing.append("SUPABASE_URL")
         if not service_key or service_key.startswith("your-"):
             missing.append("SUPABASE_SERVICE_ROLE_KEY")
+        app.extensions["supabase_issue"] = f"missing_env: {', '.join(missing)}"
         app.logger.warning(
             "Supabase credentials not configured (%s). Set them in environment variables.",
             ", ".join(missing),
