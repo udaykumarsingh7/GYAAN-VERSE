@@ -5,6 +5,7 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /api/v1/health
     envVars:
       - key: FLASK_ENV
         value: production
@@ -19,7 +20,7 @@ services:
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
       - key: FRONTEND_ORIGIN
-        sync: false
+        value: https://gyaan-verse.onrender.com
 
   - type: web
     name: gyaan-verse-frontend

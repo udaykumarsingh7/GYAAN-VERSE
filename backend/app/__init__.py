@@ -23,7 +23,9 @@ def create_app(config_overrides: dict | None = None) -> Flask:
         app.config.update(config_overrides)
 
     origins = [
-        origin.strip() for origin in str(app.config["FRONTEND_ORIGIN"]).split(",") if origin.strip()
+        origin.strip().rstrip("/")
+        for origin in str(app.config["FRONTEND_ORIGIN"]).split(",")
+        if origin.strip()
     ]
     CORS(
         app,
@@ -32,6 +34,14 @@ def create_app(config_overrides: dict | None = None) -> Flask:
         allow_headers=["Authorization", "Content-Type"],
         methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     )
+
+    @app.get("/")
+    def root_status():
+        return {
+            "status": "ok",
+            "service": "studyai-backend",
+            "health": "/api/v1/health",
+        }
 
     if not app.config.get("TESTING"):
         init_supabase(app)

@@ -9,7 +9,10 @@ class Config:
     TESTING: bool = False
     PORT: int = int(os.getenv("PORT", "5000"))
 
-    FRONTEND_ORIGIN: str = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+    FRONTEND_ORIGIN: str = os.getenv(
+        "FRONTEND_ORIGIN",
+        "http://localhost:5173,https://gyaan-verse.onrender.com",
+    )
 
     # Upload limits (used from Module 3)
     MAX_UPLOAD_MB: int = int(os.getenv("MAX_UPLOAD_MB", "10"))
