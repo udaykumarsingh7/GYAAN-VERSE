@@ -19,22 +19,42 @@ class ApiError(Exception):
         self.message = message
 
 
+def _normalize_supabase_url(raw_url: str) -> str:
+    url = raw_url.strip().strip('"').strip("'").rstrip("/")
+    if url.endswith("/rest/v1"):
+        url = url[: -len("/rest/v1")].rstrip("/")
+    return url
+
+
 def init_supabase(app: Flask) -> None:
     """Initialize Supabase admin client once if credentials are provided."""
     if create_client is None:
         app.logger.warning("supabase package is not installed.")
         return
 
-    url = app.config.get("SUPABASE_URL", "").strip()
-    service_key = app.config.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    url = _normalize_supabase_url(str(app.config.get("SUPABASE_URL", "")))
+    service_key = str(app.config.get("SUPABASE_SERVICE_ROLE_KEY", "")).strip().strip('"').strip("'")
 
-    if url and service_key and not url.startswith("https://your-"):
-        app.extensions["supabase_admin"] = create_client(url, service_key)
-        app.logger.info("Supabase admin client initialized.")
+    if (
+        url
+        and service_key
+        and not url.startswith("https://your-")
+        and not service_key.startswith("your-")
+    ):
+        try:
+            app.extensions["supabase_admin"] = create_client(url, service_key)
+            app.logger.info("Supabase admin client initialized.")
+        except Exception as exc:
+            app.logger.error("Failed to initialize Supabase admin client: %s", exc)
     else:
+        missing = []
+        if not url or url.startswith("https://your-"):
+            missing.append("SUPABASE_URL")
+        if not service_key or service_key.startswith("your-"):
+            missing.append("SUPABASE_SERVICE_ROLE_KEY")
         app.logger.warning(
-            "Supabase credentials not configured. Set SUPABASE_URL and "
-            "SUPABASE_SERVICE_ROLE_KEY in backend/.env."
+            "Supabase credentials not configured (%s). Set them in environment variables.",
+            ", ".join(missing),
         )
 
 
